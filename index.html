@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para mi mocosa</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:'Georgia', serif;
+    background: radial-gradient(circle at top, #1a0f0f, #000);
+    color:#fff;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* pantalla previa */
+#startScreen{
+    position:fixed;
+    inset:0;
+    background:radial-gradient(circle at top, #1a0f0f, #000);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    z-index:9999;
+    animation:fadeIn 2s ease;
+}
+#startScreen h1{
+    font-size:2.5em;
+    margin-bottom:20px;
+}
+#startBtn{
+    padding:18px 40px;
+    font-size:1.2em;
+    border:none;
+    border-radius:40px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+}
+
+/* velas */
+.candle{
+    position:fixed;
+    bottom:0;
+    width:6px;
+    background:#ffb347;
+    animation:flicker 1.5s infinite;
+    opacity:.4;
+}
+@keyframes flicker{
+    0%{opacity:.2}
+    50%{opacity:.6}
+    100%{opacity:.3}
+}
+
+/* títulos */
+h1{margin-top:40px;font-size:3em}
+h2{color:#ffb3c6;margin-top:60px}
+
+/* secciones */
+.section{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+    animation:fadeUp 1.5s ease;
+}
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(40px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+/* imágenes */
+.images{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+.images img{
+    width:45%;
+    max-width:300px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(255,182,193,.4);
+    animation:zoom 1.5s ease;
+}
+@keyframes zoom{
+    from{opacity:0;transform:scale(.8)}
+    to{opacity:1;transform:scale(1)}
+}
+
+/* contador */
+#counter{
+    margin:30px 0;
+    font-size:1.3em;
+    color:#ffd6e0;
+}
+
+/* pregunta */
+#question{margin:60px 0}
+button{
+    padding:15px 30px;
+    border:none;
+    border-radius:30px;
+    font-size:1.2em;
+    cursor:pointer;
+}
+#yes{background:#ff4d6d;color:white}
+#no{background:#555;color:white;position:absolute}
+
+/* final */
+#final{display:none;animation:fadeIn 3s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* explosión */
+.explosion{
+    position:fixed;
+    inset:0;
+    background:radial-gradient(circle, rgba(255,105,180,.8), transparent 70%);
+    animation:boom 2s ease;
+    z-index:10;
+}
+@keyframes boom{
+    from{opacity:0}
+    50%{opacity:1}
+    to{opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- pantalla previa -->
+<div id="startScreen">
+    <h1>Para mi mocosa ❤️</h1>
+    <button id="startBtn">Abrir carta</button>
+</div>
+
+<!-- música -->
+<audio id="music" src="music/piano.mp3" loop></audio>
+
+<!-- velas -->
+<script>
+for(let i=0;i<30;i++){
+    let c=document.createElement("div");
+    c.className="candle";
+    c.style.left=Math.random()*100+"%";
+    c.style.height=40+Math.random()*80+"px";
+    document.body.appendChild(c);
+}
+</script>
+
+<h1>Para mi mocosa ❤️</h1>
+<div id="counter"></div>
+
+<!-- AGRADECIMIENTO -->
+<div class="section">
+<h2>Agradecimiento</h2>
+<p>
+Querida Liz,<br><br>
+no me queda más que agradecer a Dios por habernos unido en el camino, por cruzarnos cuando no lo buscábamos y convertir ese encuentro en el regalo más grande de mi vida. Me dio el privilegio inmenso de conocerte, de amar a una mujer extraordinaria que cambió mi forma de ver el mundo y de sentir la vida.<br><br>
+Te amo con todo mi corazón, con toda mi alma y con cada parte de mi ser. Eres mi refugio, mi paz en medio del caos, la persona que me devuelve la sonrisa en los días más difíciles. Sin ninguna duda, eres lo mejor que me ha pasado, y no hay un futuro que imagine donde no estés tú. Quiero caminar contigo, crecer contigo y elegirte todos los días de mi vida. Gracias por ser simplemente tu.
+</p>
+<div class="images">
+<img src="img/p1.jpeg">
+<img src="img/p2.jpeg">
+</div>
+</div>
+
+<!-- COMO ME ENAMORÉ -->
+<div class="section">
+<h2>Cómo me enamoré de ti…</h2>
+<p>
+Nos vimos por primera vez en el club. Yo jugaba pádel con tu papá o con tu hermano, contigo nada que ver. Es más, yo los saludaba a ellos y contigo ni cruzaba palabra y perdón, pero tenías cara de odiosa y presumida jaja.<br><br>
+Con el tiempo empecé a observarte más, y sentía que tú también me mirabas. Hasta que llegó el 18 de mayo, nuestro primer cruce de palabras, y desde ese día todo cambió. Empezamos a jugar juntos, a escribirnos, a conocernos de verdad.<br><br>
+El 25 de mayo te invité al cine y la pasamos increíble. Nunca voy a olvidar cómo casi te caes al sentarte jsjs, me reí tanto… y ahí me di cuenta de que teníamos muchas cosas en común. Seguimos saliendo, compartiendo momentos, y sin darme cuenta ya me estaba enamorando perdidamente de ti. Porque sí, eres guapísima, deportista, ñoña, cuatro ojos, odiosa, pegajosa, respondona… y absolutamente perfecta para mí.<br><br>
+Antes incluso de ser novios, vivimos uno de esos momentos que nunca se olvidan: tus papás nos vieron besándonos en el carro… y yo muriéndome de nervios, con el corazón a mil y pensando “Dios mío, ¿ahora qué? TENEMOS QUE CASARNOS” . Aun así, contigo todo valía la pena.<br><br>
+Y llegó el 9 de julio de 2025, esa noche en la que, lleno de nervios, te hice la pregunta que cambió mi vida: ¿puedo ser tu novio? Y antes de que terminara de hablar, tú ya me habías dicho que sí. Desde ese momento me enamoré aún más.<br><br>
+Hoy cumplimos 7 meses desde ese día tan especial, y como te lo he dicho desde el inicio, no quiero que sean solo meses… quiero que sean años, una vida entera, contigo y para siempre. Te amo.
+</p>
+<div class="images">
+<img src="img/p3.jpeg">
+<img src="img/p4.jpeg">
+</div>
+</div>
+
+<!-- LO QUE ERES -->
+<div class="section">
+<h2>Lo que eres para mí…</h2>
+<p>
+Eres mi lugar seguro, mi calma cuando todo pesa y la razón por la que mi corazón se siente en casa. Eres la persona con la que puedo ser yo sin máscaras, con la que río, sueño y descanso. Contigo aprendí lo que es amar de verdad, sin miedo y sin condiciones.<br><br>
+Como nunca antes, quiero que te quedes en mi vida para siempre. No solo como mi novia, sino como mi compañera, mi amor y mi familia. Hemos hablado de casarnos, de formar un hogar, de construir una vida juntos: de viajar, conocer el mundo de la mano, coleccionar recuerdos, de tener once hijos 😂 (bueno, solo tres), una casa en el campo con mucho animales y un amor puro, real y lleno de verdad.<br><br>
+Hoy te prometo cuidarte, respetarte y elegirte todos los días. Prometo caminar contigo en los días fáciles y quedarme en los difíciles. Prometo viajar contigo sin importar el destino, mientras sea a tu lado. Prometo amarte con paciencia, con ternura y con lealtad. Si algún día el mundo se vuelve pesado, quiero que sepas que aquí siempre tendrás un hogar: en mis brazos y en mi corazón.<br><br>
+Eres mi presente, mi futuro y la promesa más bonita que le hago a la vida. Y mientras yo respire, mi amor será para ti, hoy y para siempre.
+</p>
+<div class="images">
+<img src="img/p5.jpeg">
+<img src="img/p6.jpeg">
+</div>
+</div>
+
+<!-- PREGUNTA -->
+<div id="question">
+<h2>¿Quieres ser mi san valentin??</h2>
+<button id="yes">Sí 💍</button>
+<button id="no">No</button>
+</div>
+
+<!-- FINAL -->
+<div id="final">
+<h2>Por toda la vida 💖</h2>
+<video id="video" width="80%" controls>
+<source src="video.mp4" type="video/amor.mp4">
+</video>
+</div>
+
+<script>
+// pantalla previa + música
+const startBtn=document.getElementById("startBtn");
+const startScreen=document.getElementById("startScreen");
+const music=document.getElementById("music");
+
+startBtn.addEventListener("click",()=>{
+    music.play();
+    startScreen.style.opacity="0";
+    setTimeout(()=>startScreen.style.display="none",1000);
+});
+
+// contador
+const inicio=new Date("2025-07-09T19:00:00");
+setInterval(()=>{
+    let now=new Date();
+    let diff=now-inicio;
+    let d=Math.floor(diff/86400000);
+    let h=Math.floor(diff/3600000)%24;
+    let m=Math.floor(diff/60000)%60;
+    document.getElementById("counter").innerHTML=
+    `Amándonos desde hace ${d} días, ${h} horas y ${m} minutos ❤️`;
+},1000);
+
+// botón no huye
+const no=document.getElementById("no");
+no.addEventListener("mouseover",()=>{
+    no.style.left=Math.random()*80+"%";
+    no.style.top=Math.random()*80+"%";
+});
+
+// botón sí
+document.getElementById("yes").onclick=()=>{
+    music.pause();
+    let boom=document.createElement("div");
+    boom.className="explosion";
+    document.body.appendChild(boom);
+    document.getElementById("question").style.display="none";
+    document.getElementById("final").style.display="block";
+};
+</script>
+
+</body>
+</html>
